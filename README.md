@@ -45,7 +45,7 @@ The Event History page displays information such as:
 * Resource type
 * Resource name
 
-<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/49b565d9-311f-4950-a1c2-09995df05163" />
+<img width="1917" height="911" alt="image" src="https://github.com/user-attachments/assets/2371d10c-d410-4fa3-895a-9436469ee6ec" />
 
 
 ---
@@ -62,7 +62,8 @@ The event selected was:
 
 The event details were opened and analyzed.
 
-<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/bebe7c6e-63c9-45b1-87fa-3fe6d3cfe597" />
+<img width="1917" height="916" alt="image" src="https://github.com/user-attachments/assets/dd114f63-520f-4d34-bd49-98a19febf284" />
+
 
 
 
@@ -112,7 +113,8 @@ The second event selected was:
 
 This event is associated with **Amazon EC2** and represents automated creation of the default VPC infrastructure.
 
-<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/3f8c38b7-1d42-446f-9de0-5ff2c95dc92e" />
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/fe3c08a1-f4b5-49b3-b93d-3d6936fc57f4" />
+
 
 
 ---
