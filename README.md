@@ -1,43 +1,199 @@
-# Activity-audit
-# Aim
-To enable and analyze AWS CloudTrail logs to audit user and resource activities in a cloud environment.
+# EXPERIMENT 4 - AUDITING CLOUD ACTIVITY USING AWS CLOUDTRAIL
+# Name: DEVI S
+# Rwgister no: 212225100008
 
-# Requirements:
-AWS Console access
+## OBJECTIVE
 
-CloudTrail service enabled
+To audit and monitor cloud activity in AWS using AWS CloudTrail by viewing and analyzing recorded AWS events and identifying important audit information such as user identity, event name, event time, AWS service, region, and operation status.
 
-S3 bucket (for storing logs)
+---
 
-IAM permissions to view audit logs
+## REQUIREMENTS
 
-# Procedure:
-Step 1: Enable CloudTrail Go to CloudTrail from AWS Console Click Trails > Create trail Name: CloudAuditTrail Apply trail to all regions Log events:
+* AWS Account
+* Web Browser
+* Internet Connection
+* Amazon S3 Access
+* AWS CloudTrail
 
-Management events: Read & Write
+---
 
-Data events: S3, Lambda (optional) Create or select an S3 bucket for log storage Enable CloudWatch Logs integration (optional)
+# PART A - ACCESS AWS CLOUDTRAIL
 
-Step 2: Review Event History
+## Step 1: Login to AWS
 
-Go to Event history Filter events by:
+1. Open the AWS Management Console.
+2. Sign in using your AWS account.
+3. In the AWS search bar, type **CloudTrail**.
+4. Select **AWS CloudTrail**.
 
-Username (IAM role or user)
+<img width="1917" height="961" alt="image" src="https://github.com/user-attachments/assets/8dce1e25-4a9a-4eee-b957-54a50e6b0dd7" />
 
-Event name (e.g., CreateBucket, TerminateInstances)
 
-Date/Time
+## Step 2: Open Event History
 
-Resource type (e.g., S3, EC2)
+1. In the CloudTrail navigation menu, select **Event history**.
+2. CloudTrail displays recent AWS activity.
+3. Review the available events.
 
-Step 3: Download or Export Logs
+The Event History page displays information such as:
 
-Use the Download CSV option to export logs Analyze logs in Excel/Sheets for reporting
+* Event time
+* Username
+* Event name
+* Event source
+* Resource type
+* Resource name
 
-# Output:
-<img width="1045" height="785" alt="Screenshot 2026-08-22 114220" src="https://github.com/user-attachments/assets/a9d4abad-19fc-4ba6-843c-d13e61cf7b4d" />
+<img width="1917" height="907" alt="image" src="https://github.com/user-attachments/assets/49b565d9-311f-4950-a1c2-09995df05163" />
 
-# Result:
-All AWS user activities, including volume creation, deletion, and permission changes, were successfully audited using CloudTrail.
 
-# Activity-audit
+---
+
+# PART B - ANALYZE A CLOUDTRAIL EVENT
+
+## Step 3: Select an Event
+
+From the Event History list, an S3-related event was selected.
+
+The event selected was:
+
+**CreateBucket**
+
+The event details were opened and analyzed.
+
+<img width="1917" height="912" alt="image" src="https://github.com/user-attachments/assets/bebe7c6e-63c9-45b1-87fa-3fe6d3cfe597" />
+
+
+
+---
+
+## Step 4: Analyze the CreateBucket Event
+
+The **CreateBucket** event indicates that an Amazon S3 bucket creation operation occurred.
+
+| Parameter        | Observation                           |
+| ---------------- | ------------------------------------- |
+| **Event Time**   | October 31, 2026, 10:02:37 (UTC+05:30) |
+| **User Name**    | 54d8f428-d0b1-70a9-5469-6df1f67f89a2                                 |
+| **Event Name**   | CreateBucket                          |
+| **Event Source** | s3.amazonaws.com                      |
+| **AWS Region**   | ap-southeast-2                            |
+| **Read-only**    | false                                 |
+| **Error Code**   | -                                     |
+| **Activity**     | S3 bucket creation                    |
+
+### Meaning of Important Fields
+
+| Field            | Meaning                                                                    |
+| ---------------- | -------------------------------------------------------------------------- |
+| **Event Time**   | Time at which the activity occurred                                        |
+| **User Name**    | User or identity associated with the activity                              |
+| **Event Name**   | AWS operation that was performed                                           |
+| **Event Source** | AWS service that generated the event                                       |
+| **AWS Region**   | Region where the activity occurred                                         |
+| **Read-only**    | Indicates whether the event was only a read operation or involved a change |
+| **Error Code**   | Indicates whether an error occurred during the operation                   |
+
+---
+
+# PART C - IDENTIFY ANOTHER CLOUDTRAIL EVENT
+
+## Step 5: Select Another Event
+
+1. Return to **CloudTrail → Event history**.
+2. Select another event.
+3. Open its details.
+4. Record the important fields.
+
+The second event selected was:
+
+**AutomatedDefaultVpcCreation**
+
+This event is associated with **Amazon EC2** and represents automated creation of the default VPC infrastructure.
+
+<img width="1917" height="910" alt="image" src="https://github.com/user-attachments/assets/3f8c38b7-1d42-446f-9de0-5ff2c95dc92e" />
+
+
+---
+
+## Step 6: Analyze the Second Event
+
+| Parameter        | Observation                           |
+| ---------------- | ------------------------------------- |
+| **Event Time**   | October 15, 2026, 09:14:29 (UTC+05:30) |
+| **User Name**    | -                                     |
+| **Event Name**   | AutomatedDefaultVpcCreation           |
+| **Event Source** | ec2.amazonaws.com                     |
+| **AWS Region**   | ap-southeast-2                            |
+| **Read-only**    | false                                 |
+| **Error Code**   | -                                     |
+| **Activity**     | Automated Default VPC creation        |
+
+---
+
+# PART D - COMPARE THE EVENTS
+
+## Step 7: Prepare the Audit Comparison
+
+The two CloudTrail events were compared as follows:
+
+| Parameter        | Event 1                   | Event 2                        |
+| ---------------- | ------------------------- | ------------------------------ |
+| **Event Time**   | October 31, 2026, 10:02:37 (UTC+05:30) | October 15, 2026, 09:14:29 (UTC+05:30)      |
+| **User Name**    | 54d8f428-d0b1-70a9-5469-6df1f67f89a2                    | -                              |
+| **Event Name**   | CreateBucket              | AutomatedDefaultVpcCreation    |
+| **Event Source** | s3.amazonaws.com          | ec2.amazonaws.com              |
+| **AWS Region**   | ap-southeast-2                | ap-southeast-2                     |
+| **Read-only**    | false                     | false                          |
+| **Error Code**   | -                         | -                              |
+| **Activity**     | S3 bucket creation        | Automated Default VPC creation |
+
+---
+
+# PART E - SECURITY AUDIT ANALYSIS
+
+## Step 8: Identify Who, What, When and Where
+
+### Event 1 — CreateBucket
+
+| Question    | Answer                            |
+| ----------- | --------------------------------- |
+| **WHO?**    | 54d8f428-d0b1-70a9-5469-6df1f67f89a2                              |
+| **WHAT?**   | CreateBucket — S3 bucket creation |
+| **WHEN?**   | October 31, 2026, 10:02:37 (UTC+05:30)         |
+| **WHERE?**  | ap-southeast-2                        |
+| **RESULT?** | Successful — No error code        |
+
+### Event 2 — AutomatedDefaultVpcCreation
+
+| Question    | Answer                                                       |
+| ----------- | ------------------------------------------------------------ |
+| **WHO?**    | - (AWS automated service activity)                           |
+| **WHAT?**   | AutomatedDefaultVpcCreation — Automated Default VPC creation |
+| **WHEN?**   | October 15, 2026, 09:14:29 (UTC+05:30)                                    |
+| **WHERE?**  | ap-southeast-2                                                   |
+| **RESULT?** | Successful — No error code                                   |
+
+---
+
+# Step 9: Final Audit Table
+
+| Parameter      | Event 1                   | Event 2                        |
+| -------------- | ------------------------- | ------------------------------ |
+| **Event Time** | October 31, 2026, 10:02:37 (UTC+05:30) | October 15, 2026, 09:14:29 (UTC+05:30)     |
+| **User**       | 54d8f428-d0b1-70a9-5469-6df1f67f89a2                       | -                              |
+| **Event Name** | CreateBucket              | AutomatedDefaultVpcCreation    |
+| **Service**    | Amazon S3                 | Amazon EC2                     |
+| **Region**     | ap-southeast-2                | ap-southeast-2                    |
+| **Read-only**  | false                     | false                          |
+| **Result**     | Successful                | Successful                     |
+| **Activity**   | S3 bucket creation        | Automated Default VPC creation |
+
+---
+
+# RESULT
+
+The cloud activities in AWS were successfully audited using **AWS CloudTrail Event History**. Two different AWS events, **CreateBucket** and **AutomatedDefaultVpcCreation**, were examined and compared based on event time, user identity, event name, event source, AWS Region, read-only status, and error status.
+
+The experiment demonstrated how **AWS CloudTrail provides an audit trail for monitoring, accountability, security auditing, and investigation of cloud activities**.
